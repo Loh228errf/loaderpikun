@@ -5,10 +5,9 @@ local UserInputService = game:GetService("UserInputService")
 local Player = Players.LocalPlayer
 local PlayerGui = Player:WaitForChild("PlayerGui")
 
-local SCRIPT_ID = "f734cbc6d30b72abe044a3fb60543345"
-local KEY_URL = "https://ads.luarmor.net/get_key?for=Checkpoints_Linkvertise-HSVJWPYAuoAP"
-local KEY_FILE = "KEY/key.txt"
-local SHOP_URL = "https://phantomarket.org/pricing"
+local SCRIPT_ID = "61ea355a6ceda32e77c0cc96ae0e931f"
+local KEY_URL = "https://ads.luarmor.net/get_key?for=Check_Points-LCDLKQgdjGMg"
+local KEY_FILE = "pikun_key.txt"
 
 local api
 for _ = 1, 3 do
@@ -169,7 +168,7 @@ local Gui = make("ScreenGui", {
 local panel = make("Frame", {
     AnchorPoint = Vector2.new(0.5, 0.5),
     Position = UDim2.new(0.5, 0, 0.5, 0),
-    Size = UDim2.new(0, 320, 0, 184),
+    Size = UDim2.new(0, 320, 0, 142),
     BackgroundColor3 = BLACK,
     BorderSizePixel = 0,
     Parent = Gui,
@@ -272,31 +271,6 @@ local getKeyBtn = button("Get Key", 1, SURFACE, SURFACE_HOV, PURPLE_SOFT)
 outline(getKeyBtn)
 local checkBtn = button("Check Key", 2, PURPLE, PURPLE_HOV, Color3.new(1, 1, 1))
 
-local buyBtn = make("TextButton", {
-    Position = UDim2.new(0, 16, 0, 134),
-    Size = UDim2.new(1, -32, 0, 34),
-    BackgroundColor3 = SURFACE,
-    BorderSizePixel = 0,
-    AutoButtonColor = false,
-    RichText = true,
-    Text = 'Buy <font color="#8A57FF">Premium</font>',
-    TextColor3 = TEXT,
-    TextSize = 12,
-    Font = Enum.Font.GothamBold,
-    Parent = panel,
-})
-round(buyBtn, 6)
-local buyStroke = outline(buyBtn, PURPLE)
-buyStroke.Transparency = 0.45
-buyBtn.MouseEnter:Connect(function()
-    tween(buyBtn, 0.15, { BackgroundColor3 = SURFACE_HOV })
-    tween(buyStroke, 0.15, { Transparency = 0 })
-end)
-buyBtn.MouseLeave:Connect(function()
-    tween(buyBtn, 0.15, { BackgroundColor3 = SURFACE })
-    tween(buyStroke, 0.15, { Transparency = 0.45 })
-end)
-
 local dragging, dragStart, startPos
 topBar.InputBegan:Connect(function(input)
     if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
@@ -332,7 +306,6 @@ end
 
 local function saveKey(key)
     pcall(function()
-        if type(makefolder) == "function" and type(isfolder) == "function" and not isfolder("KEY") then makefolder("KEY") end
         if type(writefile) == "function" then writefile(KEY_FILE, key) end
     end)
 end
@@ -349,14 +322,6 @@ getKeyBtn.MouseButton1Click:Connect(function()
         notify("Link copied", "Paste it in your browser.")
     else
         notify("Couldn't copy", "Executor has no clipboard access.", RED)
-    end
-end)
-
-buyBtn.MouseButton1Click:Connect(function()
-    if setClipboard and pcall(setClipboard, SHOP_URL) then
-        notify("Shop link copied", "Paste it in your browser.", PURPLE)
-    else
-        notify("Premium shop", "phantomarket.org/pricing", PURPLE, 6)
     end
 end)
 
