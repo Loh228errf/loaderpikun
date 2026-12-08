@@ -5,7 +5,7 @@ local UserInputService = game:GetService("UserInputService")
 local Player = Players.LocalPlayer
 local PlayerGui = Player:WaitForChild("PlayerGui")
 
-local SCRIPT_ID = "61ea355a6ceda32e77c0cc96ae0e931f"
+local SCRIPT_ID = "174c843cf22204ba9b291ca7f749bec7"
 local KEY_URL = "https://ads.luarmor.net/get_key?for=Check_Points-LCDLKQgdjGMg"
 local KEY_FILE = "pikun_key.txt"
 
